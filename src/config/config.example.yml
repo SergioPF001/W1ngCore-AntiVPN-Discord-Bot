@@ -1,0 +1,172 @@
+# Plantilla de configuración (no subir secretos reales)
+# Copia este archivo a src/config/config.yml y completa los valores.
+
+token: "YOUR_DISCORD_BOT_TOKEN"
+clientId: "YOUR_CLIENT_ID"
+testGuildId: "YOUR_TEST_GUILD_ID"
+intents:
+  - Guilds
+  - GuildMessages
+  - MessageContent
+partials: []
+presence:
+  status: online
+  activities:
+    - name: W1ngCore
+      type: 0
+registerOnStart: true
+
+mongo:
+  uri: "YOUR_MONGODB_URI"
+  db: "w1ngcore"
+
+tickets:
+  openCategoryId: "CATEGORY_ID_OPEN"
+  closedCategoryId: "CATEGORY_ID_CLOSED"
+  transcriptsChannelId: "CHANNEL_ID_TRANSCRIPTS"
+  ratingsChannelId: "CHANNEL_ID_RATINGS"
+  staffRoleIds:
+    - "ROLE_ID_STAFF_1"
+    - "ROLE_ID_STAFF_2"
+  # Si es true, solo los usuarios con staffRoleIds pueden cerrar/reabrir/eliminar tickets
+  # Si es false, tanto staff como usuarios pueden gestionar sus propios tickets
+  onlyStaffCanManageTickets: false
+  categories:
+    - key: "soporte"
+      label: "Soporte"
+      emoji: "🔔"
+      description: "Selecciona para recibir soporte general."
+      leftText: "Soporte • Selecciona para recibir soporte general."
+      buttonLabel: "Soporte"
+      buttonStyle: 1  # 1=Primary, 2=Secondary, 3=Success, 4=Danger
+    - key: "tienda"
+      label: "Tienda"
+      emoji: "🛒"
+      description: "Selecciona para recibir soporte sobre la tienda."
+      leftText: "Tienda • Selecciona para recibir soporte sobre la tienda."
+      buttonLabel: "Tienda"
+      buttonStyle: 1
+    - key: "reportes"
+      label: "Reportes"
+      emoji: "🔨"
+      description: "Selecciona para reportar a un jugador."
+      leftText: "Reportes • Selecciona para reportar a un jugador."
+      buttonLabel: "Reportes"
+      buttonStyle: 1
+    - key: "bugs"
+      label: "Bugs"
+      emoji: "⚙️"
+      description: "Selecciona para reportar un bug."
+      leftText: "Bugs • Selecciona para reportar un bug."
+      buttonLabel: "Bugs"
+      buttonStyle: 1
+    - key: "revives"
+      label: "Revives"
+      emoji: "🔧"
+      description: "Selecciona para solicitar un revive."
+      leftText: "Revives • Selecciona para solicitar un revive."
+      buttonLabel: "Revives"
+      buttonStyle: 1
+    - key: "apelaciones"
+      label: "Apelaciones"
+      emoji: "🚩"
+      description: "Selecciona para apelar una sanción."
+      leftText: "Apelaciones • Selecciona para apelar una sanción."
+      buttonLabel: "Apelaciones"
+      buttonStyle: 1
+    - key: "postulaciones"
+      label: "Postulaciones"
+      emoji: "📃"
+      description: "Selecciona si es sobre las postulaciones."
+      leftText: "Postulaciones • Selecciona si es sobre las postulaciones."
+      buttonLabel: "Postulaciones"
+      buttonStyle: 1
+    - key: "media"
+      label: "Media"
+      emoji: "📸"
+      description: "Selecciona si es sobre ser media."
+      leftText: "Media • Selecciona si es sobre ser media."
+      buttonLabel: "Media"
+      buttonStyle: 1
+  texts:
+    # ========================================
+    # CONFIGURACIÓN DEL PANEL CONTENEDOR V2
+    # ========================================
+
+    # Título principal del panel (aparece primero, después de la imagen)
+    panelTitle: "🌴 PANEL DE SOPORTE"
+
+    # Texto de bienvenida (debajo del título)
+    panelWelcome: "Bienvenido al sistema de tickets de **VanityMC Network**. Estamos aquí para ayudarte con cualquier consulta o problema que puedas tener."
+
+    # URL de la imagen/banner superior (opcional)
+    panelImageUrl: "https://example.com/banner.png"
+
+    # Color de acento del contenedor (formato decimal, ej: 0x5865F2)
+    panelAccentColor: 0x2b2d31
+
+    # Título de la sección de categorías
+    panelCategoriesTitle: "📋 Categorías Disponibles"
+
+    # Texto inferior (instrucciones, aparece después de las categorías)
+    panelBottomText: |
+      ✅ **Selecciona la categoría correcta** para recibir ayuda más rápida.
+      📝 **Proporciona información detallada** al crear tu ticket.
+      🚫 **No abras múltiples tickets** para el mismo problema.
+
+    # Pie de página opcional (aparece al final)
+    panelFooter: "Copyright © 2023 | VanityMC Network"
+
+    # ========================================
+    # TEXTOS DEL SISTEMA DE TICKETS
+    # ========================================
+
+    # Textos generales
+    panelDescription: "Selecciona una categoría para abrir un ticket"
+    noCategories: "No hay categorías configuradas."
+    notAvailable: "No disponible."
+    error: "Error."
+    sent: "Enviado."
+    processing: "Procesando..."
+    scheduled: "Programado."
+    canceled: "Cancelado."
+    reopened: "Reabierto."
+    claimed: "Reclamado."
+    released: "Liberado."
+    noPermission: "No tienes permisos para realizar esta acción."
+
+    # Mensajes de tickets
+    openSuccess: "Tu ticket ha sido abierto: {channel}"
+    firstMessage: "{user} abrió un ticket en {category}"
+
+    # Sistema de calificación DM
+    ratingDmTitle: "Califica la atención"
+    ratingDmSelectPlaceholder: "Elige tu calificación"
+    ratingAlready: "Este ticket ya fue calificado."
+    ratingModalTitle: "Calificación"
+    ratingModalLabelDesc: "Describe tu experiencia"
+    ratingModalPlaceholderDesc: "We’d love to hear about your experience with our support..."
+    ratingModalLabelStaff: "Staff que te atendió"
+    ratingModalPlaceholderStaff: "Staff member who helped you"
+    ratingSubmitted: "¡Gracias por tu calificación!"
+
+    # Confirmaciones
+    closeConfirmTitle: "Confirmación"
+    closeConfirmDesc: "¿Deseas cerrar el ticket?"
+    deleteCountdown: "El canal será borrado {relative}"
+
+    # Panel administrativo
+    adminPanelTitle: "Panel Administrativo"
+    adminPanelDesc: "Selecciona una acción"
+
+    # Botones
+    buttons:
+      openPrefix: ""
+      close: "Cerrar"
+      claim: "Reclamar"
+      release: "Liberar"
+      confirmYes: "Sí"
+      confirmNo: "No"
+      adminTranscript: "Transcript"
+      adminReopen: "Reabrir"
+      adminDelete: "Borrar"

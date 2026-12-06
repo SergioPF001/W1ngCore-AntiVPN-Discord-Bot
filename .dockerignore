@@ -1,0 +1,6 @@
+.git
+.discord-deploy-backup
+node_modules
+dist
+*.iml
+npm-debug.log*
