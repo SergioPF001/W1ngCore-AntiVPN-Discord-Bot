@@ -1,6 +1,6 @@
 import type { Command, CommandContext } from '../../types/command.js';
 import { SlashCommandBuilder, ButtonStyle, PermissionFlagsBits, MessageFlags } from 'discord.js';
-import { BRAND_IMAGE_URL, CATEGORIES_EMOJI, SUPPORT_PANEL_EMOJI, TICKET_CATEGORY_EMOJIS } from '../../config/branding.js';
+import { PANEL_BACKGROUND_URL, CATEGORIES_EMOJI, SUPPORT_PANEL_EMOJI, TICKET_CATEGORY_EMOJIS } from '../../config/branding.js';
 
 function headingWithEmoji(text: string, emoji: string): string {
   const customEmoji = /<a?:[\w]+:\d+>/;
@@ -49,7 +49,7 @@ export const command: Command = {
     const panelWelcome = String(cfg?.texts?.panelWelcome ?? 'Bienvenido al sistema de tickets de **VanityMC Network**. Estamos aquí para ayudarte con cualquier consulta o problema que puedas tener.');
     const panelCategoriesTitle = headingWithEmoji(String(cfg?.texts?.panelCategoriesTitle ?? 'Available Categories'), CATEGORIES_EMOJI);
     const panelBottomText = String(cfg?.texts?.panelBottomText ?? '');
-    const imageUrl = BRAND_IMAGE_URL;
+    const imageUrl = PANEL_BACKGROUND_URL;
     const accentColor = cfg?.texts?.panelAccentColor ? Number(cfg.texts.panelAccentColor) : 0x2b2d31;
     const panelFooter = cfg?.texts?.panelFooter ? String(cfg.texts.panelFooter) : '';
 
