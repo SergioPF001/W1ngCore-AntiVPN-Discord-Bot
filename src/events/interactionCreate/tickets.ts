@@ -119,7 +119,7 @@ function buildRatingEmbed(embedCfg: RatingEmbedCfg | undefined, userId: string, 
     user_avatar: userAvatarUrl || '',
   };
 
-  const embed = new EmbedBuilder().setThumbnail(BRAND_IMAGE_URL);
+  const embed = new EmbedBuilder().setThumbnail(userAvatarUrl || BRAND_IMAGE_URL);
 
   if (!embedCfg) {
     // Fallback si no hay configuración
