@@ -8,7 +8,7 @@ export const event: BotEvent<'interactionCreate'> = {
     const number = Number(interaction.customId.slice('community-rule:'.length));
     const embed = buildCommunityRuleDetail(number);
     if (!embed) {
-      await interaction.reply({ content: 'Regla no disponible.', flags: MessageFlags.Ephemeral });
+      await interaction.reply({ content: 'Rule unavailable.', flags: MessageFlags.Ephemeral });
       return;
     }
     await interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
